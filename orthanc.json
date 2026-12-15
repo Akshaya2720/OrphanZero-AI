@@ -1,0 +1,9 @@
+{
+ "Name":"OrphanZero Research",
+ "DicomServerEnabled":false,
+ "RemoteAccessAllowed":true,
+ "AuthenticationEnabled":true,
+ "StorageDirectory":"/var/lib/orthanc/db",
+ "HttpPort":8042,
+ "HttpDescribeErrors":false
+}

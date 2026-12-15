@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["archive:/app/local"]
+    environment:
+      ORTHANC_URL: http://orthanc:8042
+      ORTHANC_USER: research
+      ORTHANC_PASSWORD: ${ORTHANC_PASSWORD:?Set ORTHANC_PASSWORD in .env}
+    depends_on: [orthanc]
+  orthanc:
+    image: orthancteam/orthanc:latest
+    volumes:
+      - ./orthanc.json:/etc/orthanc/orthanc.json:ro
+      - pacs:/var/lib/orthanc/db
+    environment:
+      ORTHANC__REGISTERED_USERS: '{"research":"${ORTHANC_PASSWORD:?Set ORTHANC_PASSWORD}"}'
+volumes:
+  archive:
+  pacs:
